@@ -45,7 +45,7 @@ diff -Naur a/core/domain2ip.go b/core/domain2ip.go
 diff -Naur a/envoy/xray.go b/envoy/xray.go
 --- a/envoy/xray.go	1970-01-01 00:00:00.000000000 +0000
 +++ b/envoy/xray.go	2026-09-01 13:22:05.132112889 +0000
-@@ -0,0 +1,290 @@
+@@ -0,0 +1,298 @@
 +package xray
 +
 +// copied and modified from main/commands/run.go
@@ -142,7 +142,15 @@ diff -Naur a/envoy/xray.go b/envoy/xray.go
 +          "xhttpSettings": {
 +            "host": "%s",
 +            "path": "%s",
-+            "mode": "%s"
++            "mode": "%s",
++            // #GFVPN: 48-64 streams per connection instead of Xray's 16-32. Each
++            // connection has its own receive window (iOS memory). With xmux set,
++            // Xray drops its other defaults, so the two below are written out.
++            "xmux": {
++              "maxConcurrency": "48-64",
++              "hMaxRequestTimes": "600-900",
++              "hMaxReusableSecs": "1800-3000"
++            }
 +          },
 +          "security": "tls",
 +          "tlsSettings": {
